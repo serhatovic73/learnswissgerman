@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Begrüessig und Verabschiedigä</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Begrüessig und Verabschiedig</h1>
+                <p id="story-text">
+                    Es isch e schöne Morge in Berlin. D Lisa gaht id Bäckerei, zum frisch Brötli poschte. Wo si i de Lade ine chunnt, seit si freundlich: „Guete Morge!“
+                    De Beck, de Herr Schmidt, lachet und antwortet: „Guete Morge! Was cha i für Sie tue?“
+                    D Lisa bestelt sechs Brötli und es Gipfeli.
+                    Während si wartet, chunnt en alte Maa i de Lade und seit: „Hoi! Wie goht’s Ihne, Herr Schmidt?“
+                    De Beck seit: „Mir gaht’s guet, danke. Und Ihne?“
+                    De alte Maa lacht: „Aach, wie immer. Es Kafi wär schön.“
+                    Nachem d Lisa bezahlt het, verabschiedet si sich: „Danke! Uf Widerluege!“
+                    De Herr Schmidt winkt und seit: „En schöne Tag no!“
+                    D Lisa verloot d Bäckerei und gaht hei.
+                </p>
+            </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Was seit d Lisa, wo si i d Bäckerei chunnt?</h3>
+                    <label><input type="radio" name="q1" value="A"> A) Guete Abig</label><br>
+                    <label><input type="radio" name="q1" value="B"> B) Hoi</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Guete Morge</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Tschüss</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Wer schaffet i de Bäckerei?</h3>
+                    <label><input type="radio" name="q2" value="A"> A) De Herr Schmidt</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) D Lisa</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) De alte Maa</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) D Frau Müller</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was poschtet d Lisa?</h3>
+                    <label><input type="radio" name="q3" value="A"> A) Es Brot</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Sechs Brötli und es Gipfeli</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Es Kafi</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Es Ziitig</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was bestelt de alte Maa?</h3>
+                    <label><input type="radio" name="q4" value="A"> A) Es Gipfeli</label><br>
+                    <label><input type="radio" name="q4" value="B"> B) Es Kafi</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Brötli</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Es Suppe</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+    <button onclick="scrollToTop()" id="topButton" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    <br><br>
+    <script src="../../../js/yukari.js"></script>
+    <script src="../../../js/dinleme.js"></script>
+    <script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'C',
+                q2: 'A',
+                q3: 'B',
+                q4: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 4;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

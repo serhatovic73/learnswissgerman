@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Sich Vorstelle</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Sich Vorstelle</h1>
+                <p id="story-text">
+                    De Paul isch neu i Hamburg. Er goht id Dütschstund. Am erschte Tag stellt d Lehrerin, d Frau Keller, d Schüeler vor. 
+                    De Paul stohd uuf und seit: „Hoi, ich heisse Paul. Ich chumme us Frankriich und bi 25 Johr alt. Ich bi Ingénieur.“
+                    Neeb ihm sitzd d Maria. Si lachet und seit: „Ich heisse Maria. Ich chumme us Spanien und bi Lehrerin.“
+                    Denn meldet sich de Tom: „Hoi, ich bi de Tom. Ich chumme us England. Ich schaffe als Choch.“
+                    D Frau Keller luegt d Schüeler a und seit: „Sehr guet! Jetz kenned ihr euch es bitzeli.“
+                    Nachem Underricht gönd de Paul, d Maria und de Tom zäme i es Café.
+                </p>
+            </div>
+
+            <h1 id="german-title">Sich vorstellen </h1>
+        <button id="metnigoster">Hochdeutsch</button>
+        
+        <div id="metin">
+            Paul ist neu in Hamburg. Er besucht einen Deutschkurs. Am ersten Tag stellt die Lehrerin, Frau Keller, die Schüler vor. Paul steht auf und sagt: „Hallo, ich heiße Paul. Ich komme aus Frankreich und bin 25 Jahre alt. Ich bin Ingenieur.“
+            Neben ihm sitzt Maria. Sie lächelt und sagt: „Ich heiße Maria. Ich komme aus Spanien und bin Lehrerin.“ Dann meldet sich Tom: „Hallo, ich bin Tom. Ich komme aus England. Ich arbeite als Koch.“
+            Frau Keller lobt die Schüler: „Sehr gut! Jetzt kennt ihr euch ein bisschen.“ Nach dem Unterricht gehen Paul, Maria und Tom zusammen in ein Café.
+            
+        </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Wo isch de Paul neu?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) In Hamburg</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) In München</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) In Berlin</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) In Frankfurt</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Was macht d Maria beruflich?</h3>
+                    <label><input type="radio" name="q2" value="B"> B) Lehrerin</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) Ingénieurin</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) Chöchinin</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Ärztin</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Woher chunnt de Tom?</h3>
+                    <label><input type="radio" name="q3" value="C"> C) Us England</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Us Frankriich</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Us Spanien</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Us Italien</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was mache d Schüeler nach em Underricht?</h3>
+                    <label><input type="radio" name="q4" value="C"> C) Si gönd i es Café</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Si gönd hei</label><br>
+                    <label><input type="radio" name="q4" value="B"> B) Si gönd is Kino</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Si mache d Huusaufgabe</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Wie alt isch de Paul?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) 25</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) 20</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) 30</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) 35</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'B',
+                q3: 'C',
+                q4: 'C',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Grundlegendi Grammatik</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Grundlegendi Grammatik</h1>
+                <p id="story-text">
+                    D Lisa lernt Dütsch. Si übt jede Tag nöii Wört.  
+                    Hüt lernt si d Artikel „de“, „d“ und „s“.  
+                    Iri Lehrerin git ire Bispil: „De Tisch“, „d Lampe“, „s Auto“.  
+                    D Lisa schriibt vieli Sätz und wiederholt d Wört.  
+                    Am Abig macht si e Pause und loset Dütsch Musig.  
+                </p>
+            </div>
+            <h1 id="german-title">Grundlegende Grammatik </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Lisa lernt Deutsch. Sie übt jeden Tag neue Wörter. Heute lernt sie die Artikel „der“, „die“ und „das“.
+                Ihre Lehrerin gibt ihr Beispiele: „Der Tisch“, „die Lampe“, „das Auto“. Lisa schreibt viele Sätze und wiederholt die Wörter.
+                Am Abend macht sie eine Pause und hört deutsche Musik.
+                
+            </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Was lernt d Lisa?</h3>
+                    <label><input type="radio" name="q1" value="C"> C) Dütsch</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Mathematik</label><br>
+                    <label><input type="radio" name="q1" value="B"> B) Englisch</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Schpanisch</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Weli Artikel übt si?</h3>
+                    <label><input type="radio" name="q2" value="A"> A) De, d, s</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) Es, e, en</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) Mit, noch, zu</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Ich, du, er</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was git d Lehrerin?</h3>
+                    <label><input type="radio" name="q3" value="B"> B) Bispil</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Huusaufgabe</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Buecher</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Musig</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was macht d Lisa am Abig?</h3>
+                    <label><input type="radio" name="q4" value="C"> C) Si loset Dütsch Musig</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Si lernt wiiter</label><br>
+                    <label><input type="radio" name="q4" value="B"> B) Si gaht is Kino</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Si spielt Fuessball</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Weli Wort ghört zu „de“?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) Tisch</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Lampe</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Auto</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Blueme</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="../../../js/yukari.js"></script>
+    <script src="../../../js/dinleme.js"></script>
+    <script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'C',
+                q2: 'A',
+                q3: 'B',
+                q4: 'C',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

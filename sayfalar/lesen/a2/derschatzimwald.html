@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+   
+    <title>Dr Schatz im Wald</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+    <div class="story">
+        <div id="textContainer">
+            <h1 id="story-title">Dr Schatz im Wald</h1>
+        <p id="story-text">
+            Es isch en ruhige Sunntig gsi. Dr Tom und sini Fründin Lara hend entschide, dass si i Wald gah spaziere. Während dr Wanderig het dr Tom öppis Glänzends im Laub gseh. "Lueg, Lara!" het er gschriä.
+            Lara isch näher cho und het gsäh, dass es en chline Truhe gsi isch. Si hend d'Truhe ufgmacht und hend alter Münze und es chlines, goldigs Medaillon gfunde. "Das isch wie es Schatz!" het Lara vor Freude gschriä.
+            Si hend d'Truhe zrugg zue dr Stadt gnoh und het's em Museumsleiter gheit. Er het si globt und het gseit, dass d'Münze sehr alt und wertvoll send.
+            Dr Tom und d'Lara send stolz gsi uf ihre Entdeckig und hend gfühlt, als hetted si en echte Schatz gfunde.
+        </p>
+        </div>
+
+        <h1 id="german-title">Der Schatz im Wald</h1>
+        <button id="metnigoster">Hochdeutsch</button>
+        
+        <div id="metin">
+            Es war ein ruhiger Sonntag. Tom und seine Freundin Lara hatten entschieden, dass sie im Wald spazieren gehen. Während der Wanderung sah Tom etwas Glänzendes im Laub. „Schau, Lara!“ rief er.
+            Lara kam näher und sah, dass es eine kleine Truhe war. Sie öffneten die Truhe und fanden alte Münzen und ein kleines, goldenes Medaillon. „Das ist wie ein Schatz!“, rief Lara vor Freude.
+            Sie nahmen die Truhe mit zurück in die Stadt und gaben sie dem Museumsleiter. Er lobte sie und sagte, dass die Münzen sehr alt und wertvoll seien.
+            Tom und Lara waren stolz auf ihre Entdeckung und fühlten sich, als hätten sie einen echten Schatz gefunden.
+        </div>
+      
+        
+    </div>
+    <h1>Test</h1>
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <h3>1. Was hend Tom und Lara entschide?</h3>
+                <label><input type="radio" name="q1" value="A"> A) Si hend entschide, i Wald gah spaziere</label><br>
+                <label><input type="radio" name="q1" value="B"> B) Si hend entschide, z'Heim bleibe</label><br>
+                <label><input type="radio" name="q1" value="C"> C) Si hend entschide, in dr Stadt spaziere</label><br>
+                <label><input type="radio" name="q1" value="D"> D) Si hend entschide, ins Museum gah</label><br>        
+                
+            </div>
+    
+            <div class="question">
+                <h3>2. Was het dr Tom im Laub gseh?</h3>
+                <label><input type="radio" name="q2" value="A"> A) Es glänzends</label><br>
+                <label><input type="radio" name="q2" value="B"> B) Es Vogele</label><br>
+                <label><input type="radio" name="q2" value="C"> C) Es Stein</label><br>
+                <label><input type="radio" name="q2" value="D"> D) Es Hund</label><br>               
+        
+            </div>
+    
+            <div class="question">
+                <h3>3. Was het in dr Truhe?</h3>
+                <label><input type="radio" name="q3" value="A"> A) Alte Münze und es Medaillon</label><br>
+                <label><input type="radio" name="q3" value="B"> B) Alte Briefe und es Buch</label><br>
+                <label><input type="radio" name="q3" value="C"> C) Alte Spielsach</label><br>
+                <label><input type="radio" name="q3" value="D"> D) Alte Kleider</label><br>          
+        
+            </div>
+    
+            <div class="question">
+                <h3>4. Was hend si mit dr Truhe gmacht?</h3>
+                <label><input type="radio" name="q4" value="A"> A) Si hend's em Museumsleiter gheit</label><br>
+                <label><input type="radio" name="q4" value="B"> B) Si hend's weggehöuft</label><br>
+                <label><input type="radio" name="q4" value="C"> C) Si hend's g'verkauft</label><br>
+                <label><input type="radio" name="q4" value="D"> D) Si hend's in dr Stadt gezeigt</label><br>         
+        
+            </div>
+    
+            <div class="question">
+                <h3>5. Was hät dr Museumsleiter gseit?</h3>
+                <label><input type="radio" name="q5" value="A"> A) D'Münze send sehr alt und wertvoll</label><br>
+                <label><input type="radio" name="q5" value="B"> B) D'Münze send neu und nüt wert</label><br>
+                <label><input type="radio" name="q5" value="C"> C) D'Münze send wertvoll, aber nöd so alt</label><br>
+                <label><input type="radio" name="q5" value="D"> D) Er het si nöd geglaubt</label><br>           
+        
+            </div>
+    
+            <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+        </form>
+        <div id="result" style="display:none;"></div>
+    </div>
+
+</div>
+<button onclick="scrollToTop()" id="topButton" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+<br>
+</br>
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+<script>
+    function checkAnswers() {
+       var correctAnswers = {
+           q1: 'A', // Richtig:  A) Si hend entschide, i Wald gah spaziere
+           q2: 'A', // Richtig:  A) Es glänzends
+           q3: 'A', // Richtig:  A) Alte Münze und es Medaillon
+           q4: 'A', // Richtig:  A) Si hend's em Museumsleiter gheit
+           q5: 'A'  // Richtig:  A) D'Münze send sehr alt und wertvoll
+       };
+
+       var score = 0;
+       var totalQuestions = 5;
+       var correctList = []; // List für richtige Antworten
+
+       for (var i = 1; i <= totalQuestions; i++) {
+           var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+           if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+               score++;
+               correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`); // Richtig Antwort
+           } else {
+               correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`); // Falsch Antwort
+           }
+       }
+
+       var resultDiv = document.getElementById('result');
+       resultDiv.style.display = 'block';
+       resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+    }
+</script>
+
+</body>
+</html>

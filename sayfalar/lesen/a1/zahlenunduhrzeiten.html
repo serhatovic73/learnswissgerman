@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Zahle und Uhrziite</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Zahle und Uhrziite</h1>
+                <p id="story-text">
+                    De Jonas schaffet i em Café. Jede Tag fanged sini Schicht am Morge um 8i a. Um 9i chömed d erste Gäst.  
+                    E Fraug seit: „Exgüsi, wie spaat isch es?“  
+                    De Jonas luegt uf d Uhr und seit: „Es isch zäh ab neun.“  
+                    Um 12i macht de Jonas Pause. Er isst es Sandwich und trinkt es Kafi.  
+                    Um 15i chunnt sini Fründin d Anna. Si seit: „Lom mir um 18i is Kino gah!“  
+                    De Jonas freut sich und seit: „Ja, gueti Idee!“  
+                    Um 17:30 isch sini Schicht zue Änd und er gaht hei.  
+                </p>
+            </div>
+            <h1 id="german-title">Zahlen und Uhrzeiten </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Jonas arbeitet in einem Café. Jeden Tag beginnt seine Schicht um 8 Uhr morgens. Um 9 Uhr kommen die ersten Gäste. Eine Frau fragt: „Entschuldigung, wie spät ist es?“ Jonas schaut auf die Uhr und sagt: „Es ist zehn nach neun.“
+                Um 12 Uhr macht Jonas eine Pause. Er isst ein Sandwich und trinkt einen Kaffee. Um 15 Uhr kommt seine Freundin Anna. Sie sagt: „Lass uns um 18 Uhr ins Kino gehen!“ Jonas freut sich und sagt: „Ja, gute Idee!“ Um 17:30 Uhr beendet er seine Schicht und geht nach Hause.
+                
+            </div>
+          
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Wänn fanged d Schicht vom Jonas a?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) Um 8i</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Um 7i</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Um 9i</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Um 10i</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Was isst de Jonas i de Pause?</h3>
+                    <label><input type="radio" name="q2" value="C"> C) Es Sandwich und es Kafi</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) Es Sandwich und es Tee</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) Es Brötli und es Kafi</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Es Gipfeli und es Milch</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Wänn chunnt d Anna id Café?</h3>
+                    <label><input type="radio" name="q3" value="B"> B) Um 15i</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Um 12i</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Um 17i</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Um 18i</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Um wie viel Uhr gönd Jonas und Anna is Kino?</h3>
+                    <label><input type="radio" name="q4" value="C"> C) Um 18i</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Um 16i</label><br>
+                    <label><input type="radio" name="q4" value="B"> B) Um 17i</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Um 19i</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Wänn gaht de Jonas hei?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) Um 17:30i</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Um 17i</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Um 18i</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Um 19i</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'C',
+                q3: 'B',
+                q4: 'C',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

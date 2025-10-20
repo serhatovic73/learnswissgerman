@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style/chat.css"> <!-- CSS-Datei -->
+    <title>Chat</title>
+</head>
+<body>
+    <!-- Benutzername Eingabemodal -->
+    <div id="nameModal" class="modal">
+        <div class="modal-content">
+            <h2>Geben Sie Ihren Namen ein</h2>
+            <input type="text" id="userName" placeholder="Geben Sie Ihren Namen ein" required>
+            <button id="submitName">OK</button>
+        </div>
+    </div>
+
+    <!-- Chat Bereich -->
+    <div class="container">
+        <h1>Chat</h1>
+        
+        <form id="commentForm" style="display:none;">
+            <label for="comment">Kommentar:</label> <br>
+            <textarea id="comment" name="comment" required placeholder="geben Sie Ihren Kommentar ein"></textarea>
+            <button type="submit">Kommentar senden</button>
+        </form>
+
+        <div id="commentsSection">
+            <h2>Gespräch:</h2>
+            <div id="commentsList"></div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script> <!-- JavaScript-Datei -->
+</body>
+</html>

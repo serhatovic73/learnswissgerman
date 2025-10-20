@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Brüef und Hobbys</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Brüef und Hobbys</h1>
+                <p id="story-text">
+                    De Markus isch Dokter. Er schaffet i em Spital. Er liebt sini Arbet, will er gärn de Lüüt hälfed.  
+                    I sinere Freiziit spielt er Gitarre. Jede Friitig trifft er sich mit sine Fründe und si mache zäme Musig.  
+                    Sini Schwöschter d Julia isch Lehrerin. Si unterrichtet Mathe und Gschicht. Ihr Hobby isch s Choche.  
+                    Am Wuchenänd chochet si oft für iri Familie.  
+                </p>
+            </div>
+
+            <h1 id="german-title">Berufe und Hobbys </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Markus ist Arzt. Er arbeitet in einem Krankenhaus. Er liebt seinen Beruf, weil er gerne Menschen hilft. In seiner Freizeit spielt er Gitarre. Jeden Freitag trifft er sich mit seinen Freunden und sie machen Musik.
+                Seine Schwester Julia ist Lehrerin. Sie unterrichtet Mathematik und Geschichte. Ihr Hobby ist das Kochen. Am Wochenende kocht sie oft für ihre Familie.
+                
+            </div>
+          
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Was isch de Markus vo Bruef?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) Dokter</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Lehrer</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Choch</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Musiker</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Wo schaffet de Markus?</h3>
+                    <label><input type="radio" name="q2" value="B"> B) I em Spital</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) I de Schuel</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) I em Restaurant</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) I de Fabrik</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was macht de Markus i sinere Freiziit?</h3>
+                    <label><input type="radio" name="q3" value="C"> C) Er spielt Gitarre</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Er chochet</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Er spielt Fuessball</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Er malt</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was unterrichtet d Julia?</h3>
+                    <label><input type="radio" name="q4" value="A"> A) Mathe und Gschicht</label><br>
+                    <label><input type="radio" name="q4" value="B"> B) Sport und Musig</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Chunst und Physik</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Dütsch und Biologie</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Was isch s Hobby vo de Julia?</h3>
+                    <label><input type="radio" name="q5" value="D"> D) Choche</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Musig</label><br>
+                    <label><input type="radio" name="q5" value="B"> B) Sport</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Lese</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'B',
+                q3: 'C',
+                q4: 'A',
+                q5: 'D'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

@@ -11,6 +11,16 @@
     font-family: 'IBM Plex Sans', sans-serif;
     
 }
+@media print {
+    body::after {
+      content: "Created By Serhat Gicer";
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 20px;
+      color: #000;
+    }
+  }
 :root{
     --main-color:rgb(255, 0, 0);
     --black-color:black;
@@ -57,7 +67,6 @@ body{
  box-shadow: 0px 0px 17px -2px rgb(23, 20, 20);
  position: sticky;
  top: 2rem;
- z-index: 1000px;
  z-index: 10;
 }
 .header .navbar a{
@@ -79,7 +88,7 @@ body{
     margin-left: 1.5rem;
     background-color: transparent;
 }
-section{
+section .home{
     background: #fcee0a;
     z-index: -3;
     padding: 3.5rem 7%;
@@ -93,6 +102,10 @@ section{
     align-items: center;
     
 
+}
+section{
+    background: #fcee0a;
+    padding: 3.5rem 7%;
 }
 
 .btn1{
@@ -139,8 +152,11 @@ a.btn:hover{
     grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));/*yan yana getirmek icin */
     gap: 1.5rem;/*yandan bosluk*/
    background-color: #fcee0a;
+   margin: auto;
 }
+
 .menu .box-container .box{
+    max-width: 500px;
     padding: 4rem;
     background-color: #fcee0a;
     color: black;
@@ -149,9 +165,9 @@ a.btn:hover{
     min-height: 50rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     justify-content: space-between;
     transition: 1s;
+
 }
  .box ul li a{
     font-size: 1.3rem;
@@ -164,6 +180,7 @@ a.btn:hover{
     text-decoration: none;
     color: black;
 }
+
 ol li a:hover{
     color: rgb(219, 33, 33);
 }
@@ -171,17 +188,22 @@ ol li a:hover{
      transform: scale(1.07);
      box-shadow: 0.2rem 0.2rem  0.2rem 0.2rem;
 }
+
 .box .box-head h1{
     border-bottom: 0.7rem solid rgb(204, 25, 25);
-    padding:15px;
+    padding:1.5rem;
     font-size: 4rem;
     text-align: center;
     color: black;
-    margin: 2rem 0;
+    margin: 2rem 2rem;
     border-radius: 20rem;
+   
+
 }
+
 .menu .levels{
     margin: 1rem;
+    margin-bottom: 4rem;
     font-size: 5rem;
     text-align: center;
     font-family:'Times New Roman', Times, serif;
@@ -189,15 +211,7 @@ ol li a:hover{
     border-radius: 5rem;
     box-shadow:1rem  rgb(204, 25, 25);
 }
-@media(max-width:576px){
-    .menu .box-container{
-        display: grid;
-        grid-template-columns: 1fr; /* Tek kolon */
-        gap: 1.5rem;
-        background-color: #fcee0a;
-       background-color: #fcee0a;
-    }
-     }
+
 
 
 /*menu end*/
@@ -263,11 +277,13 @@ tbody tr:nth-child(even) td {
 
 .container{
     width: 50%;
-    margin:50px auto;
+    margin:50px ;
+    margin-left: 400px;
     padding: 20px;
     background: palegoldenrod;
     font-size: 14px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+   position: relative;
 }
 
 /*AUDIO*/
@@ -295,29 +311,44 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
 
 
 /*geri don buttonu*/
- #geridon button{
+ #geridon{
     border-radius: 20rem;
     margin: 2rem;
     padding: 1rem;
     color: #0833f7;
     background-color: rgb(221, 224, 23);
 }
-#geridon button:hover{
-    background-color: #01328d;
+#geridon:hover{
+    background-color: #34b61a;
     color: rgb(221, 224, 23);
 }
-
+/*anamenu buttonu*/
+ #anasayfa{
+    border-radius: 20rem;
+    margin: 2rem;
+    padding: 1rem;
+    color: #0833f7;
+    background-color: rgb(221, 224, 23);
+}
+#anasayfa:hover{
+    background-color: #34b61a;
+    color: rgb(221, 224, 23);
+}
 /*sonraki buttonu*/
+#sonraki{
+   width: 0%;
+}
 #sonraki button{
     border-radius: 20rem;
     margin: 2rem;
     padding: 1rem;
     color: #0833f7;
     background-color: rgb(221, 224, 23);
-    margin-left: 80%;
+    margin-left: 78%;
+    width: 15rem;
 }
 #sonraki button:hover{
-    background-color: #01328d;
+    background-color: #34b61a;
     color: rgb(221, 224, 23);
 }
 
@@ -393,6 +424,7 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
     background-color: #f9f9f9;
     height: 350px;
     display: none;
+    overflow: auto;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 #metnigoster2{
@@ -483,42 +515,6 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
     text-align: center;
   }
 
-
-@media(max-width:768px){
-    .audio-player{
-       margin: 50px;
-       width: 100%;
-    }
-    #kullanicigirisi{
-        margin: 20px 50px;
-        width: 100%;
-    }
-    #metnigoster{
-        margin: 10px 50px;
-    }
-    #metin{
-        margin: 20px 50px;
-        width: 100%;
-  }
-}
-@media(max-width:576px){
-    .audio-player{
-        margin: 50px;
-        width: 100%;
-     }
-    #kullanicigirisi{
-        margin: 20px 50px;
-        width: 100%;
-    }
-    #metnigoster{
-        margin: 20px 50px;
-        
-    }
-    #metin{
-        margin: 20px 50px;
-        width: 100%;
-  }
-}
 /*hören und schreiben icin css bitis*/
 
 /*test */
@@ -532,17 +528,7 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
     display: block;
     margin-bottom: 5px;
 }
-#geridon{
-    border-radius: 20rem;
-    margin: 2rem;
-    padding: 1rem;
-    color: #0833f7;
-    background-color: rgb(221, 224, 23);
-}
-#geridon button:hover {
-    background-color: #01328d;
-    color: rgb(221, 224, 23);
-}
+
 #result {
     display: none;
     margin-top: 20px;
@@ -585,8 +571,8 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
 #allesdeutsch{
     z-index:3;
     position: absolute;
-    font-size: 25vh;
-    margin-top: -300px;
+    font-size: 18vh;
+    margin-top: -200px;
     margin-left: -100px;
     font-weight: 700;
    
@@ -608,3 +594,4 @@ color: rgb(255, 0, 0); /* İsteğe bağlı, renkli vurgu */
     position: absolute;
     z-index: 4;
 }
+

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Wägbschrybig und Orientierig</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Wägbschrybig und Orientierig</h1>
+                <p id="story-text">
+                    D Emma isch i ere nöie Stadt. Si suecht de Bahnhoff, aber si weiss nöd, wo er isch.  
+                    Si fragt en Maa: „Exgüsi, wo isch de Bahnhoff?“  
+                    De Maa antwortet: „Genged gradus, denn links. De Bahnhoff isch nebed em Supermarkt.“  
+                    D Emma bedanket sich: „Danke! Sehr nett vo Ine.“  
+                    Nach zäh Minute chunnt si am Bahnhoff aa und kaft es Billet uf München.  
+                </p>
+            </div>
+
+            <h1 id="german-title">Wegbeschreibung und Orientierung </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Emma ist in einer neuen Stadt. Sie sucht den Bahnhof, aber sie weiß nicht, wo er ist. Sie fragt einen Mann: „Entschuldigung, wo ist der Bahnhof?“ Der Mann antwortet: „Gehen Sie geradeaus, dann links. Der Bahnhof ist neben dem Supermarkt.“
+                Emma bedankt sich: „Danke! Sehr nett von Ihnen.“ Nach zehn Minuten kommt sie am Bahnhof an und kauft ein Ticket nach München.
+                
+            </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Was suecht d Emma?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) De Bahnhoff</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Es Restaurant</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) D Apothek</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) De Park</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Wen fragt si noch em Wäg?</h3>
+                    <label><input type="radio" name="q2" value="C"> C) En Maa</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) E Fraue</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) En Polizischt</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) En Busfahrer</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Wo isch de Bahnhoff?</h3>
+                    <label><input type="radio" name="q3" value="A"> A) Nebed em Supermarkt</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Hinter em Park</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Vor em Rathus</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Nebed de Bäckerei</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was seit d Emma, nachdem si d Antwurt bechoo het?</h3>
+                    <label><input type="radio" name="q4" value="B"> B) Danke! Sehr nett vo Ine.</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Hoi!</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Tschüss!</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Guete Abig!</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Wohär kaft si es Billet?</h3>
+                    <label><input type="radio" name="q5" value="C"> C) Uf München</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Uf Hamburg</label><br>
+                    <label><input type="radio" name="q5" value="B"> B) Uf Berlin</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Uf Frankfurt</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'C',
+                q3: 'A',
+                q4: 'B',
+                q5: 'C'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

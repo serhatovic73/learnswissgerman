@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Iikaufe und Lääbensmittel</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Iikaufe und Lääbensmittel</h1>
+                <p id="story-text">
+                    D Frau Meier gaht am Samschtig uf de Märt. Si kaft Tomate, Härdöpfel, Öpfel und Brot.  
+                    De Verchäufer fragt: „Wänd Sie au Chäs?“  
+                    Si überleit churz und seit denn: „Ja, bitte 200 Gramm.“  
+                    Nachem si bezahlt het, gaht si no zum Beck.  
+                    Dort kaft si es frischs Baguette. Denn gaht si hei und chochet es Suppe.  
+                </p>
+            </div>
+            <h1 id="german-title">Einkaufen und Lebensmittel</h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Frau Meier geht am Samstag auf den Markt. Sie kauft Tomaten, Kartoffeln, Äpfel und Brot. Der Verkäufer fragt: „Möchten Sie auch Käse?“ Sie überlegt kurz und sagt dann: „Ja, bitte 200 Gramm.“
+                Nachdem sie bezahlt hat, geht sie noch zum Bäcker. Dort kauft sie ein frisches Baguette. Dann geht sie nach Hause und kocht eine Suppe.
+                
+            </div>
+
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Was kaft d Frau Meier zerscht?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) Tomate, Härdöpfel, Öpfel und Brot</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Milch</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Chäs</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Wurscht</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Wie vill Chäs kaft si?</h3>
+                    <label><input type="radio" name="q2" value="C"> C) 200 Gramm</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) 100 Gramm</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) 150 Gramm</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) 250 Gramm</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Wo gaht si noch em Märt?</h3>
+                    <label><input type="radio" name="q3" value="A"> A) Zum Beck</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Zur Apothek</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Zum Supermarkt</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Zum Coiffeur</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was kaft si bi em Beck?</h3>
+                    <label><input type="radio" name="q4" value="B"> B) Es Baguette</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Chueche</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Es Bretzeli</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) En Öpfelchueche</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Was macht si dehei?</h3>
+                    <label><input type="radio" name="q5" value="A"> A) Si chochet es Suppe</label><br>
+                    <label><input type="radio" name="q5" value="B"> B) Si luegt Fernseh</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Si schloft</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Si telefoniert</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'C',
+                q3: 'A',
+                q4: 'B',
+                q5: 'A'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

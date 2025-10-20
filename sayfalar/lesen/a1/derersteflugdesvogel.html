@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+   
+    <title>Dr erscht Flug vom Vogel</title>
+   
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+    <div class="story">
+        <div id="textContainer">
+            <h1>Dr erscht Flug vom Vogel</h1>
+           <p>Der Chli Vogel
+            Es isch ein chline Vogel gsii, wo iinem Baum gwohnt het. Dä Vogel het gärn flüüge glernt, aber er het Angscht
+             gha. D’Mueter vom Vogel het gseit: „Du schaffsch das!“
+            
+            Am Ändi het dä chline Vogel si Flüüg usgebreitet und het probiert z’flüüge. Zersch het er bizzli Müeh gha,
+             aber nacher het er’s gschafft. Jetzt het er über d’Himmel flüüge chönne und isch fröit gsii.</p>
+            
+        </div>
+        <h1> </h1>
+        <button id="metnigoster">Hochdeutsch</button>
+        
+        <div id="metin">Der Kleine Vogel
+            Es war ein kleiner Vogel, der in einem Baum lebte. Der Vogel wollte gerne fliegen lernen, 
+            aber er hatte Angst. Die Mutter des Vogels sagte: „Du schaffst das!“
+            
+            Am Ende breitete der kleine Vogel seine Flügel aus und versuchte zu fliegen. Zuerst hatte 
+            er ein wenig Mühe, aber dann schaffte er es. Jetzt konnte er über den Himmel fliegen und war sehr glücklich.
+        </div>
+      
+        
+    </div>
+    <h1>Der chlii Vogel Gschicht Test</h1>
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <h3>1. Wo het de chlii Vogel g'lebt?</h3>
+                <label><input type="radio" name="q1" value="A"> A) In eme Baum</label>
+                <label><input type="radio" name="q1" value="B"> B) In eme Käfig</label>
+                <label><input type="radio" name="q1" value="C"> C) In eme Huus</label>
+                <label><input type="radio" name="q1" value="D"> D) In eme Garte</label>
+            </div>
+    
+            <div class="question">
+                <h3>2. Was wott de chlii Vogel lerne?</h3>
+                <label><input type="radio" name="q2" value="A"> A) Schwümme</label>
+                <label><input type="radio" name="q2" value="B"> B) Flüge</label>
+                <label><input type="radio" name="q2" value="C"> C) Renne</label>
+                <label><input type="radio" name="q2" value="D"> D) Singe</label>
+            </div>
+    
+            <div class="question">
+                <h3>3. Wer het em de Mut geh?</h3>
+                <label><input type="radio" name="q3" value="A"> A) Si Fründ</label>
+                <label><input type="radio" name="q3" value="B"> B) Si Muetter</label>
+                <label><input type="radio" name="q3" value="C"> C) Si Vatter</label>
+                <label><input type="radio" name="q3" value="D"> D) Si Brüeder</label>
+            </div>
+    
+            <div class="question">
+                <h3>4. Wie het sich de chlii Vogel gfuehlt, als er flüge begint hät?</h3>
+                <label><input type="radio" name="q4" value="A"> A) Traurig</label>
+                <label><input type="radio" name="q4" value="B"> B) ängstlech</label>
+                <label><input type="radio" name="q4" value="C"> C) Glücklich</label>
+                <label><input type="radio" name="q4" value="D"> D) Wüetend</label>
+            </div>
+    
+            <div class="question">
+                <h3>5. Was chönt de chlii Vogel am Änd vom Gschicht tue?</h3>
+                <label><input type="radio" name="q5" value="A"> A) Singe</label>
+                <label><input type="radio" name="q5" value="B"> B) Flüge</label>
+                <label><input type="radio" name="q5" value="C"> C) Renne</label>
+                <label><input type="radio" name="q5" value="D"> D) Tanze</label>
+            </div>
+    
+            <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+        </form>
+        <div id="result" style="display:none;"></div>
+    </div>
+
+</div>
+<button onclick="scrollToTop()" id="topButton" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+<br>
+</br>
+
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+<script>
+    function checkAnswers() {
+   var correctAnswers = {
+       q1: 'A', // Richtig: A) In eme Baum
+       q2: 'B', // Richtig: B) Flüge
+       q3: 'B', // Richtig: B) Si Muetter
+       q4: 'C', // Richtig: C) Glücklich
+       q5: 'B'  // Richtig: B) Flüge
+   };
+
+   var score = 0;
+   var totalQuestions = 5;
+   var correctList = []; // List für richtige Antworten
+
+   for (var i = 1; i <= totalQuestions; i++) {
+       var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+       if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+           score++;
+           correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`); // Richtig Antwort
+       } else {
+           correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`); // Falsch Antwort
+       }
+   }
+
+   var resultDiv = document.getElementById('result');
+   resultDiv.style.display = 'block';
+   resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+}
+</script>
+</body>
+</html>

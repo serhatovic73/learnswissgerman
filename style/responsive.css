@@ -1,0 +1,340 @@
+  /*responsive*/
+  
+  /*480px*/
+  @media (max-width: 480px) {
+    .thumbnails img {
+      width: 25vmin;
+      height: 20vmin;
+      margin-left: 3px;
+    }
+   #sidebarMenu{
+    display: none;
+   }
+    .slides {
+      width: 100%;
+      height: 40vmin;
+    }
+  
+    .slides img {
+      object-position: center; /* Küçük ekranlarda resmi ortala */
+    }
+    .container-kelimeler {
+      width: 80%;
+      overflow: hidden;
+    }
+  }
+  /*576px*/
+  @media(max-width:576px){
+     
+    .menu .box-container{
+        display: grid;
+        grid-template-columns: 1fr; /* Tek kolon */
+        gap: 1.5rem;
+        background-color: #fcee0a;
+       background-color: #fcee0a;
+       width: 90%;
+       margin: auto;
+    }
+
+    .home .content #allesdeutsch{
+        font-size: 40px;
+        position: flex;
+        width:85%;
+       }
+
+       #allesdeutsch strong{
+        line-height: 1.2;   
+         text-shadow: 
+        3px 3px 0 rgba(255, 0, 0, 0.8), /* Kırmızı gölge */
+        6px 6px 0 rgba(0, 0, 0, 0.7), /* Siyah gölge */
+        9px 9px 0 rgba(255, 255, 0, 0.8); /* Sarı gölge */
+    }
+    #topButton{
+        display: flex;
+    }
+    .audio-player{
+        margin: 50px;
+        width: 100%;
+     }
+    #kullanicigirisi{
+        margin: 20px 50px;
+        width: 100%;
+    }
+    #metnigoster{
+        margin: 20px 50px;
+        
+    }
+    #metin{
+        margin: 20px 50px;
+        width: 100%;
+  }
+  .header{
+    width: 100%;
+    margin: 0;
+    padding: 2px;
+    
+
+  }
+  .header .logo img{
+    margin-left:2rem ;
+    border-radius: 50%;
+  }
+  .navbar {
+    padding: 2rem;
+  }
+  .container-kelimeler{
+    width: 100%;
+    overflow: scroll;
+    margin: center;
+    
+
+  }
+  .container-kelimeler table{
+    width: 100%;
+    font-size: 7.5px;
+    font-weight: 500;
+ 
+   
+  }
+  .contanier-kelimeler table tr,td{
+    padding: 2px;
+  }
+ #carouselExampleIndicators{
+  width: 100%;
+ }
+
+
+ .container{
+ width: 100%;
+  overflow: scroll;
+ }
+ #sonraki button {
+  width: 15rem;
+  margin-left: 60%;
+ }
+ /*about*/
+ .team-boxed{
+  margin:0px;
+  padding: 12px;
+  width: 98%;
+  align-items: center;
+ }
+ .team-boxed .item{
+  display: inline;
+ }
+ .team-boxed .intro{
+  display: inline;
+ }
+ .team-boxed .people{
+  margin: auto;
+  width: 100%;
+  display: block;
+}
+.team-boxed .box{
+  width: 90%;
+}
+.audio-player{
+  width: 100%;
+}
+.audio-container #metin{
+  width: 100%;
+}
+.audio-container #metin2{
+  width: 100%;
+}
+
+     }
+
+
+ 
+  
+    /*767px*/
+    @media (max-width:767px) {
+        .team-boxed h2 {
+          margin-bottom:25px;
+          padding-top:25px;
+          font-size:24px;
+        }
+        
+        .container-kelimeler {
+          width: 100%;
+          overflow: scroll;
+        }
+        .container-kelimeler table{
+          width: 100%;
+        }
+      }
+     /*768px*/
+     @media(max-width:768px){
+      .container-kelimeler {
+        width: 80%;
+      }
+      .container-kelimeler table{
+        width: 100%;
+      }
+        .audio-player{
+           margin: 50px;
+           width: 100%;
+        }
+        #kullanicigirisi{
+            margin: 20px 50px;
+            width: 100%;
+        }
+        #metin{
+          width: 100%;
+        }
+    
+      .sidebar{
+        display: none;
+    }
+    .Possessivpronomen{
+        width: 75%;
+        font-size: 2vw; 
+    }
+    .thumbnails img {
+        width: 20vmin; /* Daha küçük ekranlar için genişliği artırdım */
+        height: 18vmin;
+        margin-left: 5px;
+      }
+    
+      .slides {
+        width: 100%; /* Slider genişliğini daha uyumlu yaptım */
+        height: 30vmin;
+        margin-right: auto;
+        margin-right: 0px;
+      }
+    
+      .slides img {
+        width: 100%; /* Küçük ekranlar için genişliği yüzde yaparak tam oturmasını sağladım */
+        height: auto;
+        object-position: center; /* Küçük ekranlarda resmi ortala */
+        
+      }
+      .container2{
+        margin-left:0;
+      }
+      .home .content h3{
+        font-size: 2rem;
+     }
+     #particles-js{
+      width: 100%;
+     }
+
+     /*about*/
+ .team-boxed{
+  margin:0px;
+  padding: 12px;
+  width: 98%;
+  align-items: center;
+ }
+ .team-boxed .intro{
+  display: inline;
+ }
+ .team-boxed .people{
+  margin: auto;
+  width: 100%;
+  display: block;
+}
+.team-boxed .box{
+  width: 90%;
+}
+.story #metnigoster{
+  margin: 10px;
+  margin-bottom: 2rem;
+}
+.story #metin{
+  width: 100%;
+  margin: 0;
+  overflow: auto;
+}
+.story #metin2{
+  width: 100%;
+}
+    }
+
+    /*880px*/
+    @media(max-width:880px){
+      .container-kelimeler {
+        width: 100%;
+      }
+      .container-kelimeler table{
+        width: 100%;
+      }
+      .team-boxed .intro{
+        display: inline;
+       }
+       .team-boxed .people{
+        margin: auto;
+        width: 100%;
+        display: block;
+      }
+      .team-boxed .box{
+        width: 90%;
+        margin: auto;
+      }
+    }
+    /*968px*/
+
+  
+@media (max-width:968px){
+    .box-container .box .box-header h1{
+        font-size: 3rem;
+      }
+      .team-boxed .intro{
+        display: inline;
+       }
+       .team-boxed .people{
+        margin: auto;
+        width: 100%;
+        display: block;
+      }
+      .team-boxed .box{
+        width: 90%;
+      }
+      
+}
+
+/*991px*/
+
+@media (max-width:991px){
+    html{
+        font-size: 55%;
+    }
+   
+    .header .logo img{
+        height: 7rem;
+    }
+    section{
+        padding: 2rem;
+    }
+  .box-container .box .box-header{
+    font-size: 3.4rem;
+    margin-left: 0.3rem;
+  }
+  
+}
+
+/*1661px*/
+@media(max-width:1661px){
+    .sidebar{
+     display: none;
+    }
+ }
+
+ /*1700px*/
+ @media(max-width:1700px){
+    #allesdeutsch{
+      font-size: 40px;
+      position: flex;
+      margin-left:-270px;
+      margin-top: -60px;
+      width: 100%;
+     }
+     #allesdeutsch strong{
+      line-height: 1.2;   
+       text-shadow: 
+      3px 3px 0 rgba(255, 0, 0, 0.8), /* Kırmızı gölge */
+      6px 6px 0 rgba(0, 0, 0, 0.7), /* Siyah gölge */
+      9px 9px 0 rgba(255, 255, 0, 0.8); /* Sarı gölge */
+  }
+   }

@@ -115,64 +115,6 @@ body{
     color: blue;
 }
 
-/*Search*/
-.search-input{
-    font-size: 1.6rem;
-    color: black;
-    padding: 1rem;
-    text-transform: none;
-    border-radius: 3rem;
-    
-}
-
-/*resposive*/
-@media(max-width:1700px){
-  #allesdeutsch{
- display: none;
-   }
-}
-@media (max-width:991px){
-    html{
-        font-size: 55%;
-    }
-    .header{
-        padding: 1.5rem 2rem;
-    }
-    .header .logo img{
-        height: 7rem;
-    }
-    section{
-        padding: 2rem;
-    }
-  .box-container .box .box-header{
-    font-size: 3.4rem;
-    margin-left: 0.3rem;
-  }
-}
-@media (max-width:968px){
-    .box-container .box .box-header h1{
-        font-size: 3rem;
-      }
-}
-@media (max-width:768px){
- .home .content h3{
-    font-size: 2rem;
- }
- #particles-js{
-  width: 100%;
- }
-
-}
-
-@media (max-width:593px){
-   .box-container .box{
-    margin: auto;
-    width: 90%;
-   }
-    
-   }
-
-  
 .about img{
     width: 25rem;
     height: 25rem;
@@ -218,6 +160,7 @@ body{
 }
 
 /*Sidebar start*/
+
 .sidebar {
     height: 100vh; /* Tam ekran yüksekliği */
     position: fixed; /* Sabit pozisyon */
@@ -257,22 +200,13 @@ body{
 
   }
 
-  @media(max-width:768px){
-      .sidebar{
-          display: none;
-      }
-      .Possessivpronomen{
-          width: 75%;
-          font-size: 2vw; 
-      }
-  }
 /*Sidebar end*/
 /*about*/
 .team-boxed {
     color:#313437;
     background-color:#fcee0a;
-    width: 80%;
-    margin-left: 350px;
+    width: 100%;
+   
   }
 
   .team-boxed p {
@@ -286,18 +220,11 @@ body{
     color:inherit;
   }
   
-  @media (max-width:767px) {
-    .team-boxed h2 {
-      margin-bottom:25px;
-      padding-top:25px;
-      font-size:24px;
-    }
-  }
   
   .team-boxed .intro {
     font-size:16px;
-    max-width:500px;
-    margin-left:350px;
+    max-width:100%;
+  
   }
   
   .team-boxed .intro p {
@@ -305,15 +232,14 @@ body{
   }
   
   .team-boxed .people {
-    padding:20px 0;
-    margin-left: 10px;
-   display: flex;
-   
+   width: 90%;
+   margin-left: 10%;
 }
   
   .team-boxed .item {
     text-align:center;
     margin: 20px;
+    width: 30%;
 
   }
   
@@ -438,52 +364,4 @@ body{
 
 .slides li:not(:target) {
   opacity: 0; /* Hedeflenmeyen görselleri gizle */
-}
-
-/* Medya Sorguları (Responsive Ayarlar) */
-
-/* 768px ve altı ekranlar için */
-@media (max-width: 768px) {
-  .thumbnails img {
-    width: 20vmin; /* Daha küçük ekranlar için genişliği artırdım */
-    height: 18vmin;
-    margin-left: 5px;
-  }
-
-  .slides {
-    width: 100%; /* Slider genişliğini daha uyumlu yaptım */
-    height: 30vmin;
-    margin-right: auto;
-    margin-right: 0px;
-  }
-
-  .slides img {
-    width: 100%; /* Küçük ekranlar için genişliği yüzde yaparak tam oturmasını sağladım */
-    height: auto;
-    object-position: center; /* Küçük ekranlarda resmi ortala */
-    
-  }
-  .container2{
-    margin-left:0;
-  }
-}
-
-/* 480px ve altı ekranlar için */
-@media (max-width: 480px) {
-  .thumbnails img {
-    width: 25vmin;
-    height: 20vmin;
-    margin-left: 3px;
-  }
- #sidebarMenu{
-  display: none;
- }
-  .slides {
-    width: 100%;
-    height: 40vmin;
-  }
-
-  .slides img {
-    object-position: center; /* Küçük ekranlarda resmi ortala */
-  }
 }

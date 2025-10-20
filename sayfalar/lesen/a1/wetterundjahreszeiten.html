@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Wätter und Jahresziite</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Wätter und Jahresziite</h1>
+                <p id="story-text">
+                    Es isch Winter. D Anna luegt use zum Fänschter. Es schneit!  
+                    Si ziht ire warme Mantel a und gaht use. De Schnee isch wunderschön.  
+                    Im Park trifft si iri Fründe. Si mache es Schneeballschlacht.  
+                    Denn gönd si id Café und trinked es heisses Schoggi.  
+                </p>
+            </div>
+            <h1 id="german-title">Wetter und Jahreszeiten </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Es ist Winter. Anna schaut aus dem Fenster. Es schneit! Sie zieht ihren warmen Mantel an und geht nach draußen. Der Schnee ist wunderschön.
+                Im Park trifft sie ihre Freunde. Sie machen eine Schneeballschlacht. Danach gehen sie ins Café und trinken heißen Kakao.
+                
+            </div>
+          
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Weli Jahresziit isch es?</h3>
+                    <label><input type="radio" name="q1" value="D"> D) Winter</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Früelig</label><br>
+                    <label><input type="radio" name="q1" value="B"> B) Summer</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Herbscht</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Was macht d Anna, wo si de Schnee gseht?</h3>
+                    <label><input type="radio" name="q2" value="B"> B) Si gaht use</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) Si blibt im Huus</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) Si fahrt ans Meer</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Si gaht is Kino</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was trägts si use?</h3>
+                    <label><input type="radio" name="q3" value="B"> B) En warme Mantel</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) En Badeanzug</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) E churzi Hose</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Es T-Shirt</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Was mache d Anna und iri Fründe im Park?</h3>
+                    <label><input type="radio" name="q4" value="B"> B) Si mache es Schneeballschlacht</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Si schwümmed</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Si tänzed</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Si fahred Velo</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Was trinked si im Café?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) Heissi Schoggi</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Chalte Cola</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Öpfelsaft</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Ice-Tea</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'D',
+                q2: 'B',
+                q3: 'B',
+                q4: 'B',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

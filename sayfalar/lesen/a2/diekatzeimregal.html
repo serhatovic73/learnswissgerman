@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+   
+    <title>Di Chatz im Regal</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+    <div class="story">
+        <div id="textContainer">
+            <h1 id="story-title">Di Chatz im Regal</h1>
+        <p id="story-text">
+            Es isch en verregneter Nomittag gsi. D'Emil isch deheime gsi und het Büecher gläse. Si het es komischs Geräusch ghört. „Was isch das?“ het si sich gfragt.
+            Si isch ufgstande und het im Huus umegluegt. Plötzlich het si gseh, dass d'Katze, dr Lino, im Büechergestell gsitze isch. Er het versuecht, zu dr oberste Regal z'chlettere, aber isch stecke blibe.
+            D'Emil het glachet und het dr Lino ganz vorsichtig usegholfen. „Du bisch e luschtig Räuber, Lino,“ het si gseit und het ne gstreichelt.
+            Dr Lino het mit em Schwanz gwedlet und isch zfriede gsi. Vo dem Tag a het d'Emil immer druf ufgpasst, dass d'Büechergestell sicher für dr Lino gsi isch.
+        </p>
+        </div>
+
+        <h1 id="german-title">Die Katze im Regal</h1>
+        <button id="metnigoster">Hochdeutsch</button>
+        
+        <div id="metin">
+            Es war ein regnerischer Nachmittag. Emil war zu Hause und las Bücher. Sie hörte ein komisches Geräusch. „Was ist das?“, fragte sie sich.
+            Sie stand auf und schaute im Haus herum. Plötzlich sah sie, dass die Katze, Lino, im Bücherregal saß. Er hatte versucht, zum obersten Regal zu klettern, aber war stecken geblieben.
+            Emil lachte und half Lino vorsichtig heraus. „Du bist ein lustiger Räuber, Lino“, sagte sie und streichelte ihn.
+            Lino wedelte mit dem Schwanz und war zufrieden. Ab diesem Tag achtete Emil immer darauf, dass das Bücherregal sicher für Lino war.
+        </div>
+      
+        
+    </div>
+    <h1>Test</h1>
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <h3>1. Was hend Emil gmacht?</h3>
+                <label><input type="radio" name="q1" value="A"> A) Si het Büecher gläse</label><br>
+                <label><input type="radio" name="q1" value="B"> B) Si het es Film gschaue</label><br>
+                <label><input type="radio" name="q1" value="C"> C) Si het en Spaziergang gmacht</label><br>
+                <label><input type="radio" name="q1" value="D"> D) Si het mit em Hund gespielt</label><br>        
+                
+            </div>
+    
+            <div class="question">
+                <h3>2. Was het das komisch Geräusch?</h3>
+                <label><input type="radio" name="q2" value="A"> A) Es het vom Büechergestell gha</label><br>
+                <label><input type="radio" name="q2" value="B"> B) Es het vom Hund gha</label><br>
+                <label><input type="radio" name="q2" value="C"> C) Es het von dr Tür gha</label><br>
+                <label><input type="radio" name="q2" value="D"> D) Es het vom Fenster gha</label><br>               
+        
+            </div>
+    
+            <div class="question">
+                <h3>3. Was het der Lino versuecht?</h3>
+                <label><input type="radio" name="q3" value="A"> A) Z'chlettere zum oberste Regal</label><br>
+                <label><input type="radio" name="q3" value="B"> B) Z'flüge vom Regal</label><br>
+                <label><input type="radio" name="q3" value="C"> C) Z'lauf im Huus</label><br>
+                <label><input type="radio" name="q3" value="D"> D) Z'meowle</label><br>          
+        
+            </div>
+    
+            <div class="question">
+                <h3>4. Wie het d'Emil dem Lino gholfe?</h3>
+                <label><input type="radio" name="q4" value="A"> A) Si het ihn vorsichtig usegholfen</label><br>
+                <label><input type="radio" name="q4" value="B"> B) Si het ihm gholfe, z'meowle</label><br>
+                <label><input type="radio" name="q4" value="C"> C) Si het ihm gsagt, dass er zuruck soll geh</label><br>
+                <label><input type="radio" name="q4" value="D"> D) Si het ihm en Snack gegä</label><br>         
+        
+            </div>
+    
+            <div class="question">
+                <h3>5. Was isch passiert, nach dem d'Emil dr Lino usegholfet het?</h3>
+                <label><input type="radio" name="q5" value="A"> A) D'Emil het immer uf das Büechergestell achtet</label><br>
+                <label><input type="radio" name="q5" value="B"> B) D'Emil het de Lino nöd mehr in dr Nähe vom Regal lasse</label><br>
+                <label><input type="radio" name="q5" value="C"> C) D'Emil het de Lino fortjagt</label><br>
+                <label><input type="radio" name="q5" value="D"> D) D'Emil het de Lino gsorgt, dass er nöd meh chlettere kann</label><br>           
+        
+            </div>
+    
+            <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+        </form>
+        <div id="result" style="display:none;"></div>
+    </div>
+
+</div>
+<button onclick="scrollToTop()" id="topButton" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+<br>
+</br>
+
+<script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+<script>
+    function checkAnswers() {
+       var correctAnswers = {
+           q1: 'A', // Richtig:  A) Si het Büecher gläse
+           q2: 'A', // Richtig:  A) Es het vom Büechergestell gha
+           q3: 'A', // Richtig:  A) Z'chlettere zum oberste Regal
+           q4: 'A', // Richtig:  A) Si het ihn vorsichtig usegholfen
+           q5: 'A'  // Richtig:  A) D'Emil het immer uf das Büechergestell achtet
+       };
+
+       var score = 0;
+       var totalQuestions = 5;
+       var correctList = []; // List für richtige Antworten
+
+       for (var i = 1; i <= totalQuestions; i++) {
+           var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+           if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+               score++;
+               correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`); // Richtig Antwort
+           } else {
+               correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`); // Falsch Antwort
+           }
+       }
+
+       var resultDiv = document.getElementById('result');
+       resultDiv.style.display = 'block';
+       resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+    }
+</script>
+
+</body>
+</html>

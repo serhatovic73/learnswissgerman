@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Familie und Fründe</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Familie und Fründe</h1>
+                <p id="story-text">
+                    D Sophie het e grossi Familie. Si het zwei Brüeder, de Tom und de Max, und e Schwöschter, d Lisa. Ihre Eltere heissed Anna und Peter.  
+                    Jede Sunntig trifft sich d ganze Familie bi de Grosseltere.  
+                    Hüt isch Sunntig und d Sophie hilft ire Grosi id Chuchi.  
+                    De Tom und de Max spieled im Garte Fuessball. De Grossdädi lisst d Ziitig.  
+                    Am Abig ässet alli zäme. Si lached und verzelled Gschichte.  
+                    D Sophie liebt iri Familie mega fescht.  
+                </p>
+            </div>
+            <h1 id="german-title">Familie und Freunde </h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Sophie hat eine große Familie. Sie hat zwei Brüder, Tom und Max, und eine Schwester, Lisa. Ihre Eltern heißen Anna und Peter. Jeden Sonntag trifft sich die ganze Familie bei den Großeltern.
+                Heute ist Sonntag und Sophie hilft ihrer Oma in der Küche. Tom und Max spielen im Garten Fußball. Der Opa liest die Zeitung. Am Abend essen alle zusammen. Sie lachen und erzählen Geschichten. Sophie liebt ihre Familie sehr.
+                
+            </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Wie vil Gschwüschter het d Sophie?</h3>
+                    <label><input type="radio" name="q1" value="A"> A) Zwei</label><br>
+                    <label><input type="radio" name="q1" value="B"> B) Drei</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Vier</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Kei</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Wie heissed d Eltere vo de Sophie?</h3>
+                    <label><input type="radio" name="q2" value="B"> B) Anna und Peter</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) Thomas und Julia</label><br>
+                    <label><input type="radio" name="q2" value="C"> C) Lisa und Max</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Sophie und Tom</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was macht de Grossdädi?</h3>
+                    <label><input type="radio" name="q3" value="C"> C) Lisst d Ziitig</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Chochet id Chuchi</label><br>
+                    <label><input type="radio" name="q3" value="B"> B) Spielet Fuessball</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Schribet en Brief</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Wänn trifft sich d Familie?</h3>
+                    <label><input type="radio" name="q4" value="B"> B) Jede Sunntig</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Jede Samschtig</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Jede Friitig</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) Jede Mäntig</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Wo trifft sich d Familie?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) Bi de Grosseltere</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Bi de Sophie</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Im Restaurant</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Im Park</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+
+
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'A',
+                q2: 'B',
+                q3: 'C',
+                q4: 'B',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../../images/logo.png">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/responsive.css">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <title>Tagesablauf und Freizitaktivitäte</title>
+</head>
+<body class="body-icerik" data-spy="scroll" data-target="#sidebarMenu" data-offset="0">
+    <div class="container">
+        <a href="../../../index.html"><button id="geridon">Zurück</button></a> 
+        <div class="story">
+            <div id="textContainer">
+                <h1 id="story-title">Tagesablauf und Freizitaktivitäte</h1>
+                <p id="story-text">
+                    De Tom stohd jede Morge um 7i uuf. Er früschstückt und trinkt es Kafi.  
+                    Um 8i fahrt er go schaffe.  
+                    Nach de Arbet gaht er is Fitnessstudio. Er trainiert e Stund.  
+                    Denn trifft er sini Fründe im Park. Si spieled zäme Fuessball.  
+                    Am Abig lisst de Tom es Buech und gaht um 22i is Bett.  
+                </p>
+            </div>
+            <h1 id="german-title">Tagesablauf und Freizeitaktivitäten</h1>
+            <button id="metnigoster">Hochdeutsch</button>
+            
+            <div id="metin">
+                Tom steht jeden Morgen um 7 Uhr auf. Er frühstückt und trinkt einen Kaffee. Um 8 Uhr fährt er zur Arbeit.
+                Nach der Arbeit geht er ins Fitnessstudio. Er trainiert eine Stunde. Danach trifft er seine Freunde im Park. Sie spielen Fußball.
+                Am Abend liest Tom ein Buch und geht um 22 Uhr ins Bett.
+                
+            </div>
+        </div>
+        <h1>Test</h1>
+        <div class="quiz-container">
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. Wänn stohd de Tom uuf?</h3>
+                    <label><input type="radio" name="q1" value="B"> B) Um 7i</label><br>
+                    <label><input type="radio" name="q1" value="A"> A) Um 6i</label><br>
+                    <label><input type="radio" name="q1" value="C"> C) Um 8i</label><br>
+                    <label><input type="radio" name="q1" value="D"> D) Um 9i</label><br>        
+                </div>
+                <div class="question">
+                    <h3>2. Was trinkt er zum Zmorge?</h3>
+                    <label><input type="radio" name="q2" value="C"> C) Kafi</label><br>
+                    <label><input type="radio" name="q2" value="A"> A) Tee</label><br>
+                    <label><input type="radio" name="q2" value="B"> B) Milch</label><br>
+                    <label><input type="radio" name="q2" value="D"> D) Saft</label><br>               
+                </div>
+                <div class="question">
+                    <h3>3. Was macht de Tom nach de Arbet?</h3>
+                    <label><input type="radio" name="q3" value="B"> B) Er gaht is Fitnessstudio</label><br>
+                    <label><input type="radio" name="q3" value="A"> A) Er gaht is Kino</label><br>
+                    <label><input type="radio" name="q3" value="C"> C) Er gaht schlofe</label><br>
+                    <label><input type="radio" name="q3" value="D"> D) Er gaht iichaufe</label><br>          
+                </div>
+                <div class="question">
+                    <h3>4. Wo trifft er sini Fründe?</h3>
+                    <label><input type="radio" name="q4" value="B"> B) Im Park</label><br>
+                    <label><input type="radio" name="q4" value="A"> A) Im Café</label><br>
+                    <label><input type="radio" name="q4" value="C"> C) Im Kino</label><br>
+                    <label><input type="radio" name="q4" value="D"> D) I de Schuel</label><br>        
+                </div>
+                <div class="question">
+                    <h3>5. Wänn gaht er is Bett?</h3>
+                    <label><input type="radio" name="q5" value="B"> B) Um 22i</label><br>
+                    <label><input type="radio" name="q5" value="A"> A) Um 21i</label><br>
+                    <label><input type="radio" name="q5" value="C"> C) Um 23i</label><br>
+                    <label><input type="radio" name="q5" value="D"> D) Um Mitternacht</label><br>        
+                </div>
+                <button id="kontrol" type="button" onclick="checkAnswers()">Antworten überprüefe</button>
+            </form>
+            <div id="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script src="../../../js/yukari.js"></script>
+<script src="../../../js/dinleme.js"></script>
+<script src="../../../js/audio.js"></script> 
+    <script>
+        function checkAnswers() {
+            var correctAnswers = {
+                q1: 'B',
+                q2: 'C',
+                q3: 'B',
+                q4: 'B',
+                q5: 'B'
+            };
+            var score = 0;
+            var totalQuestions = 5;
+            var correctList = [];
+            for (var i = 1; i <= totalQuestions; i++) {
+                var userAnswer = document.querySelector('input[name="q' + i + '"]:checked');
+                if (userAnswer && userAnswer.value === correctAnswers['q' + i]) {
+                    score++;
+                    correctList.push(`Frage ${i}: Richtig (${userAnswer.value})`);
+                } else {
+                    correctList.push(`Frage ${i}: Falsch (Richtige Antwort: ${correctAnswers['q' + i]})`);
+                }
+            }
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = 'Ihr Punktestand: ' + score + '/' + totalQuestions + '<br>' + correctList.join('<br>');
+        }
+    </script>
+</body>
+</html>
